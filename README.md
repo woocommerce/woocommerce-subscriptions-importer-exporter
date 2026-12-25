@@ -52,7 +52,7 @@ To import your subscriptions to WooCommerce via CSV, you need to:
 1. Click **Test CSV**
 1. If there are errors, fix up the CSV file and return to step 1.
 1. If there are no errors, click **Run Import**
-1. Review the [Import Completion Table](#import-completion-table) and [Import Logs](#import-error-logs) for uncover any issues with the import
+1. Review the [Import Completion Table](#import-completion-table) and [Import Logs](#import-error-logs) to uncover any issues with the import
 
 While these steps may sound simple, the devil is in the details, especially in creating your CSV. The rest of this guide will provide you with the details. Please be sure to **read this in its entirety**.
 
@@ -118,7 +118,7 @@ In addition to the output displayed in the [Import Completion Table](#import-com
 
 These log entries can be reviewed to see what when wrong during the import and therefore, what needs to be fixed up after the import (if anything).
 
-These logs may contain issues not identified during [test mode](#run-in-test-mode) which relate to plugin conflicts, database issues or other errors that only occur during the live import. Becuase of this, we strongly encourage you to review the log files even if your CSV had no issues during test mode.
+These logs may contain issues not identified during [test mode](#run-in-test-mode) which relate to plugin conflicts, database issues or other errors that only occur during the live import. Because of this, we strongly encourage you to review the log files even if your CSV had no issues during test mode.
 
 #### Exception Logger
 The importer will catch all [PHP exceptions](http://php.net/manual/en/language.exceptions.php) thrown during the import and log them along with with the line in the CSV that was being processed when the exception occurred.
@@ -210,7 +210,7 @@ Please follow these general rules when formatting your CSV file:
 * Most fields are not required. However, to avoid creating subscriptions with unintended default data applied, specify as many fields as possible in your CSV.
 * Two-letter country and state/county abbreviations should be used for all country, state or county data.
 * Date values should always be in UTC/GMT timezone.
-* Date fields can be in any string format handled by PHP's `strtotime()` function. However, `strtotime()` is a strange beast that on occasion creates unexpected date strings. It also doesn't always handle timezones as expected. Becuase of this, we encourage you to always use MySQL format for dates, e.g. `YYYY-MM-DD HH:MM:SS` or in [PHP's date formatting terms](http://php.net/manual/en/function.date.php) `y-m-d H:i:s`). For example, `1970-01-01 00:00:01`.
+* Date fields can be in any string format handled by PHP's `strtotime()` function. However, `strtotime()` is a strange beast that on occasion creates unexpected date strings. It also doesn't always handle timezones as expected. Because of this, we encourage you to always use MySQL format for dates, e.g. `YYYY-MM-DD HH:MM:SS` or in [PHP's date formatting terms](http://php.net/manual/en/function.date.php) `y-m-d H:i:s`). For example, `1970-01-01 00:00:01`.
 * All dollar amounts can be either an integer or decima/float value. For example, `5.65`, `3` and `127.2` are all valid.
 * Arrays are formated as `key:value|key:value|key:value`.
 
@@ -519,7 +519,7 @@ WooCommerce displays product line item attribute keys based on either:
 If you have imported subscriptions with line items that have product attributes, you should also create matching [product attributes](https://docs.woocommerce.com/document/managing-product-taxonomies/#section-3) in the new store.
 
 #### Why aren't taxes showing on my fee line items?
-Although the Importer provides a way to import tax data about fee line item, unfortunately, WooCommerce only displays tax line item data based on an array of tax data linked to the tax rate IDs. Becuase these are not imported, fee taxes will not be displayed on the on the **WooCommerce > Edit Subscription** and **WooCommerce > Edit Order** screens.
+Although the Importer provides a way to import tax data about fee line items, unfortunately, WooCommerce only displays tax line item data based on an array of tax data linked to the tax rate IDs. Because these are not imported, fee taxes will not be displayed on the **WooCommerce > Edit Subscription** and **WooCommerce > Edit Order** screens.
 
 ---
 
