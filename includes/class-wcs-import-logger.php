@@ -17,7 +17,7 @@ class WCS_Import_Logger {
 		if ( ! empty( WCS_Importer::$fields ) && ! empty( WCS_Importer::$row ) && $error = error_get_last() ) {
 
 			if ( E_ERROR == $error['type'] ) {
-				self::log( '--------- Expected shutdown during the importer ---------', 'wcs-importer-shutdown' );
+				self::log( '--------- Unexpected shutdown during the importer ---------', 'wcs-importer-shutdown' );
 				self::log( 'Mapped Fields: ' . print_r( WCS_Importer::$fields, true ), 'wcs-importer-shutdown' );
 				self::log( 'CSV Row: ' . print_r( WCS_Importer::$row, true ), 'wcs-importer-shutdown' );
 				self::log( sprintf( 'PHP Fatal error %s in %s on line %s.', $error['message'], $error['file'], $error['line'] ), 'wcs-importer-shutdown' );
